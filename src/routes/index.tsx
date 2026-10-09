@@ -1,16 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
-  Leaf, Scissors, Sprout, Shovel, TreePine, LayoutGrid, Sparkles, Bot,
+  Leaf, Scissors, Sprout, Shovel, TreePine, Sparkles, Bot,
   Phone, Mail, MapPin, Menu, X, CheckCircle2, Wrench, Zap, Star, MessageCircle, Euro,
 } from "lucide-react";
 import hero from "@/assets/hero.jpg";
 import taille from "@/assets/taille.jpg";
 import terrasse from "@/assets/terrasse.jpg";
 import tonte from "@/assets/tonte.jpg";
-import pavage from "@/assets/pavage.jpg";
 import plantation from "@/assets/plantation.jpg";
-import avant from "@/assets/avant.jpg";
+import pelouseAvant from "@/assets/pelouse-avant.jpg.asset.json";
+import pelouseApres from "@/assets/pelouse-apres.jpg.asset.json";
+import arbreAvant from "@/assets/arbre-avant.jpg.asset.json";
+import arbreApres from "@/assets/arbre-apres.jpg.asset.json";
 import haieTaillee from "@/assets/haie-taillee.jpg.asset.json";
 import haieThuyas from "@/assets/haie-thuyas.jpg.asset.json";
 import terrain from "@/assets/terrain.jpg.asset.json";
@@ -23,7 +25,7 @@ const WHATSAPP = "32493464900";
 
 const TITLE = "Au Jardin du Coin – Jardinier à Lambermont, Verviers & Welkenraedt";
 const DESC =
-  "Jardinier paysagiste indépendant à Lambermont : tonte, taille de haies, plantation, abattage, pavage et entretien de jardin à Verviers, Welkenraedt et alentours. Devis gratuit.";
+  "Jardinier paysagiste indépendant à Lambermont : tonte, taille de haies, plantation, abattage et entretien de jardin à Verviers, Welkenraedt et alentours. Devis gratuit.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -55,7 +57,6 @@ const SERVICES = [
   { icon: Sprout, t: "Plantation", d: "Haies, arbres et massifs choisis pour votre sol et votre exposition." },
   { icon: Shovel, t: "Débroussaillage & broyage", d: "Remise en état des terrains envahis, broyage des branches sur place." },
   { icon: TreePine, t: "Abattage & élagage", d: "Petits abattages et élagages réalisés en toute sécurité." },
-  { icon: LayoutGrid, t: "Pavage & aménagement", d: "Allées, terrasses et bordures pour structurer votre extérieur." },
   { icon: Sparkles, t: "Désherbage & terrasses", d: "Désherbage des allées et nettoyage haute pression des terrasses." },
   { icon: Bot, t: "Robots tondeuses", d: "Installation, câblage et réglage de votre robot tondeuse." },
 ];
@@ -66,16 +67,15 @@ const GALLERY = [
   { src: terrain.url, cat: "Plantation", alt: "Terrain préparé avant semis de pelouse" },
   { src: taille, cat: "Taille", alt: "Taille d'une haie de troènes" },
   { src: tonte, cat: "Entretien", alt: "Tonte d'une pelouse" },
-  { src: pavage, cat: "Pavage", alt: "Allée en pavés de pierre" },
   { src: plantation, cat: "Plantation", alt: "Plantation d'une jeune haie" },
   { src: terrasse, cat: "Entretien", alt: "Nettoyage d'une terrasse" },
   { src: hero, cat: "Entretien", alt: "Jardin entretenu avec haies taillées" },
 ];
-const CATS = ["Tous", "Taille", "Plantation", "Pavage", "Entretien"];
+const CATS = ["Tous", "Taille", "Plantation", "Entretien"];
 
 const SERVICE_OPTIONS = [
   "Tonte / entretien", "Taille de haies", "Plantation", "Débroussaillage",
-  "Abattage / élagage", "Pavage / aménagement", "Désherbage / terrasse", "Robot tondeuse", "Autre",
+  "Abattage / élagage", "Désherbage / terrasse", "Robot tondeuse", "Autre",
 ];
 
 function useReveal() {
@@ -214,13 +214,13 @@ function Services() {
   );
 }
 
-function BeforeAfter() {
+function BeforeAfter({ before, after, label }: { before: string; after: string; label: string }) {
   const [pos, setPos] = useState(50);
   return (
-    <div className="reveal relative mx-auto mt-16 aspect-[4/3] max-w-3xl select-none overflow-hidden rounded-2xl shadow-soft">
-      <img src={tonte} alt="Après" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+    <figure className="reveal"><div className="relative aspect-[3/4] select-none overflow-hidden rounded-2xl shadow-soft sm:aspect-[4/3] ">
+      <img src={after} alt="Après" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-        <img src={avant} alt="Avant" loading="lazy" className="h-full w-full object-cover" />
+        <img src={before} alt="Avant" loading="lazy" className="h-full w-full object-cover" />
       </div>
       <div className="absolute inset-y-0 w-0.5 bg-primary-foreground" style={{ left: `${pos}%` }} />
       <span className="absolute left-4 top-4 rounded-full bg-foreground/70 px-3 py-1 text-xs text-background">Avant</span>
@@ -231,6 +231,7 @@ function BeforeAfter() {
         className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
       />
     </div>
+    <figcaption className="mt-3 text-center text-sm text-muted-foreground">{label}</figcaption></figure>
   );
 }
 
@@ -261,7 +262,11 @@ function Gallery() {
             </button>
           ))}
         </div>
-        <BeforeAfter />
+        <h3 className="reveal mt-20 mb-8 text-center text-3xl text-primary">Avant / après</h3>
+        <div className="grid gap-8 md:grid-cols-2">
+          <BeforeAfter before={pelouseAvant.url} after={pelouseApres.url} label="Remise en état d'une pelouse" />
+          <BeforeAfter before={arbreAvant.url} after={arbreApres.url} label="Abattage d'un arbre" />
+        </div>
       </div>
       {open !== null && GALLERY[open] && (
         <div className="fixed inset-0 z-[60] grid place-items-center bg-foreground/90 p-4" onClick={() => setOpen(null)}>
@@ -353,20 +358,19 @@ function Zone() {
 
 function Reviews() {
   const r = [
-    { n: "Marie D.", c: "Verviers", t: "Haie taillée au cordeau et jardin laissé impeccable. Ponctuel et très sympathique, je recommande !" },
-    { n: "Jean-Luc P.", c: "Welkenraedt", t: "Devis rapide et honnête pour l'abattage de deux sapins. Travail propre et sans mauvaise surprise." },
-    { n: "Sophie & Marc", c: "Dison", t: "Il passe tous les 15 jours pour la tonte. Notre pelouse n'a jamais été aussi belle." },
+    { n: "E. Vaessen", c: "", t: "Top service, très disponible, très sympa." },
+    { n: "S. Thomsin", c: "", t: "Sérieux et soigné. Bon prix. Un jeune entrepreneur motivé." },
   ];
   return (
     <section id="avis" className="bg-muted px-5 py-24">
       <div className="mx-auto max-w-6xl">
         <SectionTitle kicker="Avis clients" title="Ils m'ont fait confiance" />
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
           {r.map((x) => (
             <figure key={x.n} className="reveal rounded-2xl bg-card p-7 shadow-soft">
               <div className="mb-4 flex gap-1 text-terracotta">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}</div>
               <blockquote className="text-foreground">« {x.t} »</blockquote>
-              <figcaption className="mt-5 text-sm text-muted-foreground"><span className="font-medium text-primary">{x.n}</span> · {x.c}</figcaption>
+              <figcaption className="mt-5 text-sm text-muted-foreground"><span className="font-medium text-primary">{x.n}</span>{x.c && ` · ${x.c}`}</figcaption>
             </figure>
           ))}
         </div>
