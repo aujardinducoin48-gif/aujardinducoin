@@ -21,6 +21,7 @@ import haieThuyas from "@/assets/haie-thuyas.jpg.asset.json";
 import terrain from "@/assets/terrain.jpg.asset.json";
 import materiel from "@/assets/materiel.jpg.asset.json";
 import { submitContact } from "@/lib/contact.functions";
+import { GardenIdeas } from "@/components/GardenIdeas";
 
 // Coordonnées à remplacer par les vraies
 const PHONE = "0493 46 49 00";
@@ -106,6 +107,7 @@ function Index() {
       <Why />
       <Zone />
       <Reviews />
+      <GardenIdeas />
       <Contact />
       <Footer />
       <a

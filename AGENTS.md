@@ -8,3 +8,4 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+- AI garden ideas: streamed from server route src/routes/api/garden-ideas.ts via src/lib/garden-ideas.server.ts (Lovable AI Gateway, Responses API); keeps the API key server-side and streams text to the page.

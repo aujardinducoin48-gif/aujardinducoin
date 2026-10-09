@@ -10,33 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiGardenIdeasRouteImport } from './routes/api/garden-ideas'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiGardenIdeasRoute = ApiGardenIdeasRouteImport.update({
+  id: '/api/garden-ideas',
+  path: '/api/garden-ideas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/garden-ideas': typeof ApiGardenIdeasRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/garden-ideas': typeof ApiGardenIdeasRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/garden-ideas': typeof ApiGardenIdeasRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/api/garden-ideas'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/api/garden-ideas'
+  id: '__root__' | '/' | '/api/garden-ideas'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiGardenIdeasRoute: typeof ApiGardenIdeasRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +58,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/garden-ideas': {
+      id: '/api/garden-ideas'
+      path: '/api/garden-ideas'
+      fullPath: '/api/garden-ideas'
+      preLoaderRoute: typeof ApiGardenIdeasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiGardenIdeasRoute: ApiGardenIdeasRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
