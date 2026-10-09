@@ -25,7 +25,7 @@ import sc2 from "@/assets/scarification-5057.jpg.asset.json";
 import sc3 from "@/assets/scarification-5061.jpg.asset.json";
 import haieHetre from "@/assets/haie-hetre.jpg.asset.json";
 import parterreAvant from "@/assets/parterre-avant.jpg.asset.json";
-import parterreApres from "@/assets/parterre-apres.jpg.asset.json";
+import parterreApres from "@/assets/parterre-apres-retouche.jpg.asset.json";
 import { submitContact } from "@/lib/contact.functions";
 import { GardenIdeas } from "@/components/GardenIdeas";
 
