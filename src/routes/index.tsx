@@ -11,12 +11,15 @@ import tonte from "@/assets/tonte.jpg";
 import pavage from "@/assets/pavage.jpg";
 import plantation from "@/assets/plantation.jpg";
 import avant from "@/assets/avant.jpg";
+import haieTaillee from "@/assets/haie-taillee.jpg.asset.json";
+import haieThuyas from "@/assets/haie-thuyas.jpg.asset.json";
+import terrain from "@/assets/terrain.jpg.asset.json";
 import { submitContact } from "@/lib/contact.functions";
 
 // Coordonnées à remplacer par les vraies
-const PHONE = "+32 470 00 00 00";
-const EMAIL = "contact@aujardinducoin.be";
-const WHATSAPP = "32470000000";
+const PHONE = "0493 46 49 00";
+const EMAIL = "aujardinducoin48@gmail.com";
+const WHATSAPP = "32493464900";
 
 const TITLE = "Au Jardin du Coin – Jardinier à Lambermont, Verviers & Welkenraedt";
 const DESC =
@@ -58,6 +61,9 @@ const SERVICES = [
 ];
 
 const GALLERY = [
+  { src: haieTaillee.url, cat: "Taille", alt: "Haie taillée bien à plat" },
+  { src: haieThuyas.url, cat: "Taille", alt: "Taille d'une grande haie de thuyas" },
+  { src: terrain.url, cat: "Plantation", alt: "Terrain préparé avant semis de pelouse" },
   { src: taille, cat: "Taille", alt: "Taille d'une haie de troènes" },
   { src: tonte, cat: "Entretien", alt: "Tonte d'une pelouse" },
   { src: pavage, cat: "Pavage", alt: "Allée en pavés de pierre" },
@@ -412,7 +418,7 @@ function Contact() {
             {state === "error" && <p className="text-destructive sm:col-span-2">{err}</p>}
           </form>
           <div className="reveal space-y-5 lg:col-span-2">
-            <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="flex items-center gap-4 rounded-2xl bg-primary p-5 text-primary-foreground">
+            <a href={`tel:+32493464900`} className="flex items-center gap-4 rounded-2xl bg-primary p-5 text-primary-foreground">
               <Phone className="h-6 w-6" /><span><span className="block text-sm opacity-80">Appelez-moi</span><span className="text-lg">{PHONE}</span></span>
             </a>
             <a href={`mailto:${EMAIL}`} className="flex items-center gap-4 rounded-2xl bg-secondary p-5 text-primary">
@@ -438,7 +444,7 @@ function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="font-serif text-2xl">Au Jardin du Coin</p>
-          <p className="mt-1 text-sm opacity-70">Jardinier paysagiste · Lambermont · BCE/TVA BE 0000.000.000</p>
+          <p className="mt-1 text-sm opacity-70">Jardinier paysagiste · Lambermont · BCE/TVA BE 1024.789.855</p>
         </div>
         <div className="flex flex-wrap gap-6 text-sm opacity-80">
           <a href="#" className="hover:opacity-100">Facebook</a>
