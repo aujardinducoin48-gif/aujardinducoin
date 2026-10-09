@@ -1,24 +1,452 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  Leaf, Scissors, Sprout, Shovel, TreePine, LayoutGrid, Sparkles, Bot,
+  Phone, Mail, MapPin, Menu, X, CheckCircle2, Wrench, Zap, Star, MessageCircle, Euro,
+} from "lucide-react";
+import hero from "@/assets/hero.jpg";
+import taille from "@/assets/taille.jpg";
+import terrasse from "@/assets/terrasse.jpg";
+import tonte from "@/assets/tonte.jpg";
+import pavage from "@/assets/pavage.jpg";
+import plantation from "@/assets/plantation.jpg";
+import avant from "@/assets/avant.jpg";
+import { submitContact } from "@/lib/contact.functions";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+// Coordonnées à remplacer par les vraies
+const PHONE = "+32 470 00 00 00";
+const EMAIL = "contact@aujardinducoin.be";
+const WHATSAPP = "32470000000";
+
+const TITLE = "Au Jardin du Coin – Jardinier à Lambermont, Verviers & Welkenraedt";
+const DESC =
+  "Jardinier paysagiste indépendant à Lambermont : tonte, taille de haies, plantation, abattage, pavage et entretien de jardin à Verviers, Welkenraedt et alentours. Devis gratuit.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESC },
+      { name: "keywords", content: "jardinier Verviers, jardinier Welkenraedt, entretien jardin Lambermont, taille de haies Verviers, abattage arbre Dison, paysagiste Herve" },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESC },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const NAV = [
+  ["services", "Services"],
+  ["realisations", "Réalisations"],
+  ["histoire", "Mon histoire"],
+  ["zone", "Zone"],
+  ["avis", "Avis"],
+  ["contact", "Contact"],
+] as const;
+
+const SERVICES = [
+  { icon: Leaf, t: "Tonte & entretien régulier", d: "Pelouse nette toute la saison, passages réguliers selon vos besoins." },
+  { icon: Scissors, t: "Taille de haies & arbustes", d: "Des haies droites et des arbustes bien formés, déchets évacués." },
+  { icon: Sprout, t: "Plantation", d: "Haies, arbres et massifs choisis pour votre sol et votre exposition." },
+  { icon: Shovel, t: "Débroussaillage & broyage", d: "Remise en état des terrains envahis, broyage des branches sur place." },
+  { icon: TreePine, t: "Abattage & élagage", d: "Petits abattages et élagages réalisés en toute sécurité." },
+  { icon: LayoutGrid, t: "Pavage & aménagement", d: "Allées, terrasses et bordures pour structurer votre extérieur." },
+  { icon: Sparkles, t: "Désherbage & terrasses", d: "Désherbage des allées et nettoyage haute pression des terrasses." },
+  { icon: Bot, t: "Robots tondeuses", d: "Installation, câblage et réglage de votre robot tondeuse." },
+];
+
+const GALLERY = [
+  { src: taille, cat: "Taille", alt: "Taille d'une haie de troènes" },
+  { src: tonte, cat: "Entretien", alt: "Tonte d'une pelouse" },
+  { src: pavage, cat: "Pavage", alt: "Allée en pavés de pierre" },
+  { src: plantation, cat: "Plantation", alt: "Plantation d'une jeune haie" },
+  { src: terrasse, cat: "Entretien", alt: "Nettoyage d'une terrasse" },
+  { src: hero, cat: "Entretien", alt: "Jardin entretenu avec haies taillées" },
+];
+const CATS = ["Tous", "Taille", "Plantation", "Pavage", "Entretien"];
+
+const SERVICE_OPTIONS = [
+  "Tonte / entretien", "Taille de haies", "Plantation", "Débroussaillage",
+  "Abattage / élagage", "Pavage / aménagement", "Désherbage / terrasse", "Robot tondeuse", "Autre",
+];
+
+function useReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll(".reveal");
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("is-visible")),
+      { threshold: 0.12 },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
+
 function Index() {
+  useReveal();
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
+    <div className="min-h-screen">
+      <Header />
+      <Hero />
+      <Services />
+      <Gallery />
+      <Story />
+      <Why />
+      <Zone />
+      <Reviews />
+      <Contact />
+      <Footer />
+      <a
+        href={`https://wa.me/${WHATSAPP}`}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="WhatsApp"
+        className="fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-soft md:hidden"
+      >
+        <MessageCircle className="h-6 w-6" />
+      </a>
+    </div>
+  );
+}
+
+function SectionTitle({ kicker, title, sub }: { kicker: string; title: string; sub?: string }) {
+  return (
+    <div className="reveal mx-auto mb-12 max-w-2xl text-center">
+      <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-terracotta">{kicker}</p>
+      <h2 className="text-4xl text-primary md:text-5xl">{title}</h2>
+      {sub && <p className="mt-4 text-muted-foreground">{sub}</p>}
+    </div>
+  );
+}
+
+function Header() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const f = () => setScrolled(window.scrollY > 40);
+    f();
+    window.addEventListener("scroll", f);
+    return () => window.removeEventListener("scroll", f);
+  }, []);
+  const solid = scrolled || open;
+  return (
+    <header className={`fixed inset-x-0 top-0 z-50 transition-colors ${solid ? "bg-background/95 shadow-soft backdrop-blur" : ""}`}>
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+        <a href="#top" className={`font-serif text-2xl ${solid ? "text-primary" : "text-primary-foreground"}`}>
+          Au Jardin du Coin
+        </a>
+        <nav className="hidden gap-7 md:flex">
+          {NAV.map(([id, l]) => (
+            <a key={id} href={`#${id}`} className={`text-sm font-medium hover:text-terracotta ${solid ? "text-foreground" : "text-primary-foreground"}`}>
+              {l}
+            </a>
+          ))}
+        </nav>
+        <button onClick={() => setOpen(!open)} className={`md:hidden ${solid ? "text-primary" : "text-primary-foreground"}`} aria-label="Menu">
+          {open ? <X /> : <Menu />}
+        </button>
+      </div>
+      {open && (
+        <nav className="flex flex-col gap-1 border-t bg-background px-5 pb-5 md:hidden">
+          {NAV.map(([id, l]) => (
+            <a key={id} href={`#${id}`} onClick={() => setOpen(false)} className="py-3 text-lg text-primary">
+              {l}
+            </a>
+          ))}
+        </nav>
+      )}
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section id="top" className="relative flex min-h-[92vh] items-end overflow-hidden">
+      <img src={hero} alt="Jardin entretenu par Au Jardin du Coin" width={1920} height={1088} className="absolute inset-0 h-full w-full object-cover" />
+      <div className="bg-hero-overlay absolute inset-0" />
+      <div className="relative mx-auto w-full max-w-6xl px-5 pb-20 pt-32 text-primary-foreground">
+        <p className="mb-4 text-sm uppercase tracking-[0.25em] text-sage">Jardinier paysagiste · Lambermont</p>
+        <h1 className="max-w-3xl text-5xl leading-[1.05] md:text-7xl">
+          Votre jardin, entre de bonnes mains
+        </h1>
+        <p className="mt-6 max-w-xl text-lg opacity-90">
+          Entretien, plantation et aménagement à Lambermont, Welkenraedt, Verviers et alentours.
+        </p>
+        <div className="mt-9 flex flex-wrap gap-3">
+          <a href="#contact" className="rounded-full bg-accent px-7 py-3.5 font-medium text-accent-foreground transition hover:brightness-110">
+            Demander un devis
+          </a>
+          <a href="#realisations" className="rounded-full border border-primary-foreground/60 px-7 py-3.5 font-medium transition hover:bg-primary-foreground/10">
+            Voir mes réalisations
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Services() {
+  return (
+    <section id="services" className="px-5 py-24">
+      <div className="mx-auto max-w-6xl">
+        <SectionTitle kicker="Mes services" title="Tout pour un extérieur soigné" sub="De l'entretien régulier aux petits aménagements, je m'occupe de votre jardin comme si c'était le mien." />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {SERVICES.map(({ icon: Icon, t, d }) => (
+            <div key={t} className="reveal rounded-2xl border bg-card p-6 transition hover:-translate-y-1 hover:shadow-soft">
+              <div className="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-secondary text-primary">
+                <Icon className="h-6 w-6" />
+              </div>
+              <h3 className="text-xl text-primary">{t}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function BeforeAfter() {
+  const [pos, setPos] = useState(50);
+  return (
+    <div className="reveal relative mx-auto mt-16 aspect-[4/3] max-w-3xl select-none overflow-hidden rounded-2xl shadow-soft">
+      <img src={tonte} alt="Après" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
+        <img src={avant} alt="Avant" loading="lazy" className="h-full w-full object-cover" />
+      </div>
+      <div className="absolute inset-y-0 w-0.5 bg-primary-foreground" style={{ left: `${pos}%` }} />
+      <span className="absolute left-4 top-4 rounded-full bg-foreground/70 px-3 py-1 text-xs text-background">Avant</span>
+      <span className="absolute right-4 top-4 rounded-full bg-primary px-3 py-1 text-xs text-primary-foreground">Après</span>
+      <input
+        type="range" min={0} max={100} value={pos} onChange={(e) => setPos(+e.target.value)}
+        aria-label="Comparer avant et après"
+        className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
       />
     </div>
+  );
+}
+
+function Gallery() {
+  const [cat, setCat] = useState("Tous");
+  const [open, setOpen] = useState<number | null>(null);
+  const items = GALLERY.filter((g) => cat === "Tous" || g.cat === cat);
+  return (
+    <section id="realisations" className="bg-secondary/50 px-5 py-24">
+      <div className="mx-auto max-w-6xl">
+        <SectionTitle kicker="Mes réalisations" title="Quelques chantiers récents" />
+        <div className="reveal mb-8 flex flex-wrap justify-center gap-2">
+          {CATS.map((c) => (
+            <button
+              key={c}
+              onClick={() => setCat(c)}
+              className={`rounded-full px-5 py-2 text-sm transition ${cat === c ? "bg-primary text-primary-foreground" : "bg-card text-foreground hover:bg-muted"}`}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+          {items.map((g) => (
+            <button key={g.alt} onClick={() => setOpen(GALLERY.indexOf(g))} className="group relative aspect-[4/3] overflow-hidden rounded-xl">
+              <img src={g.src} alt={g.alt} loading="lazy" width={1024} height={768} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <span className="absolute bottom-3 left-3 rounded-full bg-background/90 px-3 py-1 text-xs text-primary">{g.cat}</span>
+            </button>
+          ))}
+        </div>
+        <BeforeAfter />
+      </div>
+      {open !== null && (
+        <div className="fixed inset-0 z-[60] grid place-items-center bg-foreground/90 p-4" onClick={() => setOpen(null)}>
+          <button className="absolute right-5 top-5 text-background" aria-label="Fermer"><X className="h-8 w-8" /></button>
+          <img src={GALLERY[open].src} alt={GALLERY[open].alt} className="max-h-[85vh] max-w-full rounded-lg" />
+        </div>
+      )}
+    </section>
+  );
+}
+
+function Story() {
+  return (
+    <section id="histoire" className="px-5 py-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
+        <img src={taille} alt="Votre jardinier au travail" loading="lazy" width={1024} height={768} className="reveal aspect-[4/5] w-full rounded-2xl object-cover shadow-soft" />
+        <div className="reveal">
+          <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-terracotta">Mon histoire</p>
+          <h2 className="text-4xl text-primary md:text-5xl">Un jardinier du coin, passionné par son métier</h2>
+          <div className="mt-6 space-y-4 text-muted-foreground">
+            <p>Depuis toujours, j'aime travailler dehors, les mains dans la terre. Après plusieurs années d'expérience dans l'entretien d'espaces verts, j'ai lancé Au Jardin du Coin à Lambermont pour offrir un service proche, simple et de qualité.</p>
+            <p>Chaque jardin est différent : je prends le temps de vous écouter, de comprendre vos envies et de vous conseiller honnêtement, sans travaux inutiles.</p>
+          </div>
+          <ul className="mt-8 grid grid-cols-2 gap-3">
+            {["Travail soigné", "Ponctualité", "Honnêteté", "Écoute du client"].map((v) => (
+              <li key={v} className="flex items-center gap-2 text-primary"><CheckCircle2 className="h-5 w-5 text-terracotta" />{v}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Why() {
+  const items = [
+    { icon: Euro, t: "Devis gratuit", d: "Je me déplace et vous remets un prix clair, sans engagement." },
+    { icon: Wrench, t: "Matériel professionnel", d: "Des outils performants et entretenus pour un résultat net." },
+    { icon: Zap, t: "Réactivité", d: "Une réponse rapide et des interventions planifiées sans attendre." },
+    { icon: Sparkles, t: "Travail propre", d: "Chantier rangé et déchets verts évacués après mon passage." },
+  ];
+  return (
+    <section className="bg-primary px-5 py-24 text-primary-foreground">
+      <div className="mx-auto max-w-6xl">
+        <div className="reveal mx-auto mb-14 max-w-2xl text-center">
+          <p className="mb-3 text-sm uppercase tracking-[0.2em] text-sage">Pourquoi me choisir</p>
+          <h2 className="text-4xl md:text-5xl">La confiance d'un artisan local</h2>
+        </div>
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map(({ icon: Icon, t, d }) => (
+            <div key={t} className="reveal text-center">
+              <div className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-full bg-primary-foreground/10 text-sage"><Icon className="h-7 w-7" /></div>
+              <h3 className="text-2xl">{t}</h3>
+              <p className="mt-2 text-sm opacity-80">{d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Zone() {
+  const towns: [string, number, number, boolean?][] = [
+    ["Lambermont", 200, 170, true], ["Verviers", 165, 205], ["Welkenraedt", 300, 110], ["Dison", 215, 130],
+    ["Limbourg", 285, 180], ["Baelen", 350, 175], ["Henri-Chapelle", 290, 60], ["Aubel", 225, 45],
+    ["Herve", 130, 110], ["Eupen", 420, 140],
+  ];
+  return (
+    <section id="zone" className="px-5 py-24">
+      <div className="mx-auto max-w-6xl">
+        <SectionTitle kicker="Zone d'intervention" title="Verviers, Welkenraedt et alentours" sub="Basé à Lambermont, j'interviens dans un rayon d'environ 20 km." />
+        <div className="reveal mx-auto max-w-3xl rounded-3xl bg-secondary/60 p-4">
+          <svg viewBox="0 0 520 260" className="w-full">
+            <circle cx="220" cy="140" r="170" className="fill-sage/30" />
+            <circle cx="220" cy="140" r="100" className="fill-sage/40" />
+            {towns.map(([n, x, y, main]) => (
+              <g key={n}>
+                <circle cx={x} cy={y} r={main ? 9 : 5} className={main ? "fill-terracotta" : "fill-primary"} />
+                <text x={x + 12} y={y + 5} className={`fill-primary ${main ? "text-[16px] font-semibold" : "text-[12px]"}`}>{n}</text>
+              </g>
+            ))}
+          </svg>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Reviews() {
+  const r = [
+    { n: "Marie D.", c: "Verviers", t: "Haie taillée au cordeau et jardin laissé impeccable. Ponctuel et très sympathique, je recommande !" },
+    { n: "Jean-Luc P.", c: "Welkenraedt", t: "Devis rapide et honnête pour l'abattage de deux sapins. Travail propre et sans mauvaise surprise." },
+    { n: "Sophie & Marc", c: "Dison", t: "Il passe tous les 15 jours pour la tonte. Notre pelouse n'a jamais été aussi belle." },
+  ];
+  return (
+    <section id="avis" className="bg-muted px-5 py-24">
+      <div className="mx-auto max-w-6xl">
+        <SectionTitle kicker="Avis clients" title="Ils m'ont fait confiance" />
+        <div className="grid gap-6 md:grid-cols-3">
+          {r.map((x) => (
+            <figure key={x.n} className="reveal rounded-2xl bg-card p-7 shadow-soft">
+              <div className="mb-4 flex gap-1 text-terracotta">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}</div>
+              <blockquote className="text-foreground">« {x.t} »</blockquote>
+              <figcaption className="mt-5 text-sm text-muted-foreground"><span className="font-medium text-primary">{x.n}</span> · {x.c}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  const [state, setState] = useState<"idle" | "sending" | "ok" | "error">("idle");
+  const [err, setErr] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setState("sending");
+    try {
+      await submitContact({ data: new FormData(e.currentTarget) });
+      setState("ok");
+      formRef.current?.reset();
+    } catch (x) {
+      setErr("Vérifiez les champs (nom, téléphone, message) et réessayez.");
+      setState("error");
+    }
+  }
+  const input = "w-full rounded-lg border bg-background px-4 py-3 outline-none focus:ring-2 focus:ring-ring";
+  return (
+    <section id="contact" className="px-5 py-24">
+      <div className="mx-auto max-w-6xl">
+        <SectionTitle kicker="Contact" title="Parlons de votre jardin" sub="Demandez votre devis gratuit, je vous réponds rapidement." />
+        <div className="grid gap-10 lg:grid-cols-5">
+          <form ref={formRef} onSubmit={onSubmit} className="reveal grid gap-4 rounded-2xl border bg-card p-6 sm:grid-cols-2 lg:col-span-3 md:p-8">
+            <input name="name" required maxLength={100} placeholder="Nom *" className={input} />
+            <input name="phone" required type="tel" maxLength={30} placeholder="Téléphone *" className={input} />
+            <input name="email" type="email" maxLength={255} placeholder="E-mail" className={input} />
+            <input name="commune" maxLength={100} placeholder="Commune" className={input} />
+            <select name="service" defaultValue="" className={`${input} sm:col-span-2`}>
+              <option value="" disabled>Type de service</option>
+              {SERVICE_OPTIONS.map((s) => <option key={s}>{s}</option>)}
+            </select>
+            <textarea name="message" required maxLength={2000} rows={5} placeholder="Votre message *" className={`${input} sm:col-span-2`} />
+            <label className="text-sm text-muted-foreground sm:col-span-2">
+              Photos de votre jardin (optionnel, 5 max)
+              <input name="photos" type="file" accept="image/*" multiple className="mt-2 block w-full text-sm file:mr-4 file:rounded-full file:border-0 file:bg-secondary file:px-4 file:py-2 file:text-primary" />
+            </label>
+            <button disabled={state === "sending"} className="rounded-full bg-accent px-7 py-3.5 font-medium text-accent-foreground transition hover:brightness-110 disabled:opacity-60 sm:col-span-2">
+              {state === "sending" ? "Envoi…" : "Envoyer ma demande"}
+            </button>
+            {state === "ok" && <p className="text-primary sm:col-span-2">Merci ! Votre demande est bien envoyée.</p>}
+            {state === "error" && <p className="text-destructive sm:col-span-2">{err}</p>}
+          </form>
+          <div className="reveal space-y-5 lg:col-span-2">
+            <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="flex items-center gap-4 rounded-2xl bg-primary p-5 text-primary-foreground">
+              <Phone className="h-6 w-6" /><span><span className="block text-sm opacity-80">Appelez-moi</span><span className="text-lg">{PHONE}</span></span>
+            </a>
+            <a href={`mailto:${EMAIL}`} className="flex items-center gap-4 rounded-2xl bg-secondary p-5 text-primary">
+              <Mail className="h-6 w-6" /><span className="break-all">{EMAIL}</span>
+            </a>
+            <div className="flex items-center gap-4 px-5 text-muted-foreground"><MapPin className="h-5 w-5" /> Lambermont, Verviers</div>
+            <iframe
+              title="Carte Lambermont"
+              src="https://www.google.com/maps?q=Lambermont,+Verviers,+Belgique&z=12&output=embed"
+              loading="lazy"
+              className="h-64 w-full rounded-2xl border-0"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="bg-forest px-5 py-12 text-primary-foreground">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div>
+          <p className="font-serif text-2xl">Au Jardin du Coin</p>
+          <p className="mt-1 text-sm opacity-70">Jardinier paysagiste · Lambermont · BCE/TVA BE 0000.000.000</p>
+        </div>
+        <div className="flex flex-wrap gap-6 text-sm opacity-80">
+          <a href="#" className="hover:opacity-100">Facebook</a>
+          <a href="#" className="hover:opacity-100">Instagram</a>
+          <a href="#" className="hover:opacity-100">Mentions légales</a>
+          <span>© {new Date().getFullYear()}</span>
+        </div>
+      </div>
+    </footer>
   );
 }
