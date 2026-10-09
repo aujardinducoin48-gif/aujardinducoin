@@ -5,10 +5,12 @@ import {
   Phone, Mail, MapPin, Menu, X, CheckCircle2, Wrench, Zap, Star, MessageCircle, Euro,
 } from "lucide-react";
 import hero from "@/assets/hero.jpg";
-import taille from "@/assets/taille.jpg";
 import terrasse from "@/assets/terrasse.jpg";
 import tonte from "@/assets/tonte.jpg";
-import plantation from "@/assets/plantation.jpg";
+import massifAvant from "@/assets/massif-avant.jpg.asset.json";
+import massifApres from "@/assets/massif-apres.jpg.asset.json";
+import coinAvant from "@/assets/coin-avant.jpg.asset.json";
+import coinApres from "@/assets/coin-apres.jpg.asset.json";
 import pelouseAvant from "@/assets/pelouse-avant.jpg.asset.json";
 import pelouseApres from "@/assets/pelouse-apres.jpg.asset.json";
 import arbreAvant from "@/assets/arbre-avant.jpg.asset.json";
@@ -66,9 +68,9 @@ const GALLERY = [
   { src: haieTaillee.url, cat: "Taille", alt: "Haie taillée bien à plat" },
   { src: haieThuyas.url, cat: "Taille", alt: "Taille d'une grande haie de thuyas" },
   { src: terrain.url, cat: "Plantation", alt: "Terrain préparé avant semis de pelouse" },
-  { src: taille, cat: "Taille", alt: "Taille d'une haie de troènes" },
   { src: tonte, cat: "Entretien", alt: "Tonte d'une pelouse" },
-  { src: plantation, cat: "Plantation", alt: "Plantation d'une jeune haie" },
+  { src: massifApres.url, cat: "Plantation", alt: "Massif replanté et paillé le long de la façade" },
+  { src: coinApres.url, cat: "Plantation", alt: "Coin d'entrée aménagé avec graminées et paillage" },
   { src: terrasse, cat: "Entretien", alt: "Nettoyage d'une terrasse" },
   { src: hero, cat: "Entretien", alt: "Jardin entretenu avec haies taillées" },
 ];
@@ -267,6 +269,8 @@ function Gallery() {
         <div className="grid gap-8 md:grid-cols-2">
           <BeforeAfter before={pelouseAvant.url} after={pelouseApres.url} label="Remise en état d'une pelouse" />
           <BeforeAfter before={arbreAvant.url} after={arbreApres.url} label="Abattage d'un arbre" />
+          <BeforeAfter before={massifAvant.url} after={massifApres.url} label="Plantation et paillage d'un massif" />
+          <BeforeAfter before={coinAvant.url} after={coinApres.url} label="Aménagement d'un coin d'entrée" />
         </div>
       </div>
       {open !== null && GALLERY[open] && (
