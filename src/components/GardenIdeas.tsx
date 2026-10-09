@@ -99,7 +99,11 @@ export function GardenIdeas() {
             {state === "error" ? <p className="text-destructive">{err}</p>
               : answer ? renderMd(answer) : <p className="text-muted-foreground">Analyse de votre jardin en cours…</p>}
             {state === "done" && (
-              <a href="#contact" className="mt-6 inline-block rounded-full bg-primary px-6 py-3 text-primary-foreground">Demander un devis gratuit</a>
+              <button type="button" onClick={() => {
+                const msg = `${desc.trim() ? `Mon jardin : ${desc.trim()}\n\n` : ""}Idées obtenues sur le site :\n${answer.replace(/\*\*/g, "").replace(/^#+\s*/gm, "").trim()}`;
+                window.dispatchEvent(new CustomEvent("prefill-contact", { detail: msg.slice(0, 2000) }));
+                document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+              }} className="mt-6 inline-block rounded-full bg-primary px-6 py-3 text-primary-foreground">Demander un devis avec ces idées</button>
             )}
           </div>
         )}
