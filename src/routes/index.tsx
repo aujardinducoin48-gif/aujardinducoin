@@ -6,7 +6,9 @@ import {
 } from "lucide-react";
 import hero from "@/assets/hero.jpg";
 import terrasse from "@/assets/terrasse.jpg";
-import tonte from "@/assets/tonte.jpg";
+import e1 from "@/assets/entretien-5151.jpg.asset.json";
+import e2 from "@/assets/entretien-5153.jpg.asset.json";
+import e3 from "@/assets/entretien-5155.jpg.asset.json";
 import massifAvant from "@/assets/massif-avant.jpg.asset.json";
 import massifApres from "@/assets/massif-apres.jpg.asset.json";
 import coinAvant from "@/assets/coin-avant.jpg.asset.json";
@@ -68,11 +70,11 @@ const GALLERY = [
   { src: haieTaillee.url, cat: "Taille", alt: "Haie taillée bien à plat" },
   { src: haieThuyas.url, cat: "Taille", alt: "Taille d'une grande haie de thuyas" },
   { src: terrain.url, cat: "Plantation", alt: "Terrain préparé avant semis de pelouse" },
-  { src: tonte, cat: "Entretien", alt: "Tonte d'une pelouse" },
+  { src: e1.url, cat: "Entretien", alt: "Pelouse tondue avec abri de jardin" },
   { src: massifApres.url, cat: "Plantation", alt: "Massif replanté et paillé le long de la façade" },
   { src: coinApres.url, cat: "Plantation", alt: "Coin d'entrée aménagé avec graminées et paillage" },
-  { src: terrasse, cat: "Entretien", alt: "Nettoyage d'une terrasse" },
-  { src: hero, cat: "Entretien", alt: "Jardin entretenu avec haies taillées" },
+  { src: e2.url, cat: "Entretien", alt: "Grande pelouse tondue en bandes" },
+  { src: e3.url, cat: "Entretien", alt: "Bande de pelouse tondue le long d'une allée" },
 ];
 const CATS = ["Tous", "Taille", "Plantation", "Entretien"];
 
