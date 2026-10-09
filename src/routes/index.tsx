@@ -257,10 +257,10 @@ function Gallery() {
         </div>
         <BeforeAfter />
       </div>
-      {open !== null && (
+      {open !== null && GALLERY[open] && (
         <div className="fixed inset-0 z-[60] grid place-items-center bg-foreground/90 p-4" onClick={() => setOpen(null)}>
           <button className="absolute right-5 top-5 text-background" aria-label="Fermer"><X className="h-8 w-8" /></button>
-          <img src={GALLERY[open].src} alt={GALLERY[open].alt} className="max-h-[85vh] max-w-full rounded-lg" />
+          <img src={GALLERY[open]!.src} alt={GALLERY[open]!.alt} className="max-h-[85vh] max-w-full rounded-lg" />
         </div>
       )}
     </section>
