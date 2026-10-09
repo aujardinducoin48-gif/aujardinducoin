@@ -20,6 +20,9 @@ import haieTaillee from "@/assets/haie-taillee.jpg.asset.json";
 import haieThuyas from "@/assets/haie-thuyas.jpg.asset.json";
 import terrain from "@/assets/terrain.jpg.asset.json";
 import materiel from "@/assets/materiel.jpg.asset.json";
+import sc1 from "@/assets/scarification-5060.jpg.asset.json";
+import sc2 from "@/assets/scarification-5057.jpg.asset.json";
+import sc3 from "@/assets/scarification-5061.jpg.asset.json";
 import { submitContact } from "@/lib/contact.functions";
 import { GardenIdeas } from "@/components/GardenIdeas";
 
@@ -30,7 +33,7 @@ const WHATSAPP = "32493464900";
 
 const TITLE = "Au Jardin du Coin – Jardinier à Lambermont, Verviers & Welkenraedt";
 const DESC =
-  "Jardinier paysagiste indépendant à Lambermont : tonte, taille de haies, plantation, abattage et entretien de jardin à Verviers, Welkenraedt et alentours. Devis gratuit.";
+  "Jardinier paysagiste indépendant à Lambermont : tonte, scarification, taille de haies, plantation, abattage et entretien de jardin à Verviers, Welkenraedt et alentours. Devis gratuit.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -59,6 +62,7 @@ const NAV = [
 const SERVICES = [
   { icon: Leaf, t: "Tonte & entretien régulier", d: "Pelouse nette toute la saison, passages réguliers selon vos besoins." },
   { icon: Scissors, t: "Taille de haies & arbustes", d: "Des haies droites et des arbustes bien formés, déchets évacués." },
+  { icon: Wrench, t: "Scarification de pelouse", d: "Retrait de la mousse et du feutre pour une pelouse qui respire et repousse plus dense." },
   { icon: Sprout, t: "Plantation", d: "Haies, arbres et massifs choisis pour votre sol et votre exposition." },
   { icon: Shovel, t: "Débroussaillage & broyage", d: "Remise en état des terrains envahis, broyage des branches sur place." },
   { icon: TreePine, t: "Abattage & élagage", d: "Petits abattages et élagages réalisés en toute sécurité." },
@@ -75,11 +79,14 @@ const GALLERY = [
   { src: coinApres.url, cat: "Plantation", alt: "Coin d'entrée aménagé avec graminées et paillage" },
   { src: e2.url, cat: "Entretien", alt: "Grande pelouse tondue en bandes" },
   { src: e3.url, cat: "Entretien", alt: "Bande de pelouse tondue le long d'une allée" },
+  { src: sc1.url, cat: "Scarification", alt: "Pelouse scarifiée avec le scarificateur" },
+  { src: sc2.url, cat: "Scarification", alt: "Andains de mousse et de feutre retirés de la pelouse" },
+  { src: sc3.url, cat: "Scarification", alt: "Mousse et herbe morte retirées par la scarification" },
 ];
-const CATS = ["Tous", "Taille", "Plantation", "Entretien"];
+const CATS = ["Tous", "Taille", "Plantation", "Entretien", "Scarification"];
 
 const SERVICE_OPTIONS = [
-  "Tonte / entretien", "Taille de haies", "Plantation", "Débroussaillage",
+  "Tonte / entretien", "Scarification", "Taille de haies", "Plantation", "Débroussaillage",
   "Abattage / élagage", "Désherbage / terrasse", "Robot tondeuse", "Autre",
 ];
 
