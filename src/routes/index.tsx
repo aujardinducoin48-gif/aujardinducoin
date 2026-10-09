@@ -5,7 +5,6 @@ import {
   Phone, Mail, MapPin, Menu, X, CheckCircle2, Wrench, Zap, Star, MessageCircle, Euro,
 } from "lucide-react";
 import hero from "@/assets/hero.jpg";
-import terrasse from "@/assets/terrasse.jpg";
 import e1 from "@/assets/entretien-5151.jpg.asset.json";
 import e2 from "@/assets/entretien-5153.jpg.asset.json";
 import e3 from "@/assets/entretien-5155.jpg.asset.json";
