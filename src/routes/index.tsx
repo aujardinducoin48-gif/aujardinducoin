@@ -16,6 +16,7 @@ import arbreApres from "@/assets/arbre-apres.jpg.asset.json";
 import haieTaillee from "@/assets/haie-taillee.jpg.asset.json";
 import haieThuyas from "@/assets/haie-thuyas.jpg.asset.json";
 import terrain from "@/assets/terrain.jpg.asset.json";
+import materiel from "@/assets/materiel.jpg.asset.json";
 import { submitContact } from "@/lib/contact.functions";
 
 // Coordonnées à remplacer par les vraies
@@ -281,8 +282,8 @@ function Gallery() {
 function Story() {
   return (
     <section id="histoire" className="px-5 py-24">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
-        <img src={taille} alt="Votre jardinier au travail" loading="lazy" width={1024} height={768} className="reveal aspect-[4/5] w-full rounded-2xl object-cover shadow-soft" />
+      <div className="mx-auto grid max-w-6xl items-start gap-12 md:grid-cols-2">
+        <img src={materiel.url} alt="La camionnette et la remorque Au Jardin du Coin" loading="lazy" width={1600} height={1200} className="reveal aspect-[4/3] w-full rounded-2xl object-cover shadow-soft md:sticky md:top-24" />
         <div className="reveal">
           <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-terracotta">Mon histoire</p>
           <h2 className="text-4xl text-primary md:text-5xl">Transformer votre extérieur avec le soin et la précision que votre jardin mérite</h2>
