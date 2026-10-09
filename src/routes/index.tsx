@@ -285,10 +285,18 @@ function Story() {
         <img src={taille} alt="Votre jardinier au travail" loading="lazy" width={1024} height={768} className="reveal aspect-[4/5] w-full rounded-2xl object-cover shadow-soft" />
         <div className="reveal">
           <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-terracotta">Mon histoire</p>
-          <h2 className="text-4xl text-primary md:text-5xl">Un jardinier du coin, passionné par son métier</h2>
+          <h2 className="text-4xl text-primary md:text-5xl">Transformer votre extérieur avec le soin et la précision que votre jardin mérite</h2>
           <div className="mt-6 space-y-4 text-muted-foreground">
-            <p>Depuis toujours, j'aime travailler dehors, les mains dans la terre. Après plusieurs années d'expérience dans l'entretien d'espaces verts, j'ai lancé Au Jardin du Coin à Lambermont pour offrir un service proche, simple et de qualité.</p>
-            <p>Chaque jardin est différent : je prends le temps de vous écouter, de comprendre vos envies et de vous conseiller honnêtement, sans travaux inutiles.</p>
+            <p className="font-medium text-primary">Passionné par le travail en extérieur et entrepreneur dans l'âme.</p>
+            <p>J'ai décidé de mettre mon dynamisme et mon matériel au service de vos extérieurs. Mon objectif ? Vous offrir un travail soigné, que ce soit pour l'entretien de votre pelouse ou la manutention de charges lourdes.</p>
+            <p>Pour répondre à vos besoins, je dispose d'un équipement complet et adapté :</p>
+            <ul className="space-y-3 border-l-2 border-sage pl-4">
+              <li><span className="font-medium text-primary">Entretien pelouse :</span> un tracteur tondeuse et deux tondeuses de précision pour un résultat impeccable, quelle que soit la taille de votre terrain.</li>
+              <li><span className="font-medium text-primary">Force de frappe :</span> un Deutz 7206 pour les travaux plus lourds (déplacement de grumes, travail en prairie).</li>
+              <li><span className="font-medium text-primary">Logistique :</span> une camionnette et une remorque pour la livraison de votre bois ou l'évacuation de déchets verts.</li>
+            </ul>
+            <p>En choisissant de travailler avec moi, vous soutenez un projet local basé sur la valeur du travail bien fait et le respect des engagements. Je mise sur la rigueur d'un jeune passionné pour vous garantir une entière satisfaction.</p>
+            <p className="italic text-primary">Hâte de collaborer avec vous et de mettre mes machines au service de vos projets !</p>
           </div>
           <ul className="mt-8 grid grid-cols-2 gap-3">
             {["Travail soigné", "Ponctualité", "Honnêteté", "Écoute du client"].map((v) => (
