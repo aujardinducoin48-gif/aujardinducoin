@@ -400,6 +400,7 @@ function Contact() {
   const [err, setErr] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   const [prefilled, setPrefilled] = useState(false);
+  const [summary, setSummary] = useState<{ name: string; phone: string; email: string; commune: string; service: string; message: string; photos: number } | null>(null);
   useEffect(() => {
     const f = (e: Event) => {
       const ta = formRef.current?.elements.namedItem("message") as HTMLTextAreaElement | null;
@@ -415,8 +416,19 @@ function Contact() {
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setState("sending");
+    const fd = new FormData(e.currentTarget);
     try {
-      await submitContact({ data: new FormData(e.currentTarget) });
+      await submitContact({ data: fd });
+      setSummary({
+        name: String(fd.get("name") ?? ""),
+        phone: String(fd.get("phone") ?? ""),
+        email: String(fd.get("email") ?? ""),
+        commune: String(fd.get("commune") ?? ""),
+        service: String(fd.get("service") ?? ""),
+        message: String(fd.get("message") ?? ""),
+        photos: fd.getAll("photos").filter((f) => f instanceof File && f.size > 0).length,
+      });
+      setPrefilled(false);
       setState("ok");
       formRef.current?.reset();
     } catch (x) {
@@ -448,7 +460,20 @@ function Contact() {
             <button disabled={state === "sending"} className="rounded-full bg-accent px-7 py-3.5 font-medium text-accent-foreground transition hover:brightness-110 disabled:opacity-60 sm:col-span-2">
               {state === "sending" ? "Envoi…" : "Envoyer ma demande"}
             </button>
-            {state === "ok" && <p className="text-primary sm:col-span-2">Merci ! Votre demande est bien envoyée.</p>}
+            {state === "ok" && summary && (
+              <div role="status" className="rounded-xl border border-primary/30 bg-secondary p-5 text-sm sm:col-span-2">
+                <p className="text-lg font-medium text-primary">Merci {summary.name} ! Votre demande est bien envoyée.</p>
+                <p className="mt-1 text-muted-foreground">Je vous recontacte en général sous 24 à 48 h (jours ouvrables). Pour une urgence, appelez le {PHONE}.</p>
+                <dl className="mt-4 grid gap-x-4 gap-y-1 sm:grid-cols-[auto_1fr]">
+                  <dt className="font-medium">Téléphone</dt><dd>{summary.phone}</dd>
+                  {summary.email && <><dt className="font-medium">E-mail</dt><dd>{summary.email}</dd></>}
+                  {summary.commune && <><dt className="font-medium">Commune</dt><dd>{summary.commune}</dd></>}
+                  {summary.service && <><dt className="font-medium">Service</dt><dd>{summary.service}</dd></>}
+                  {summary.photos > 0 && <><dt className="font-medium">Photos</dt><dd>{summary.photos}</dd></>}
+                  <dt className="font-medium">Message</dt><dd className="line-clamp-6 whitespace-pre-line">{summary.message}</dd>
+                </dl>
+              </div>
+            )}
             {state === "error" && <p className="text-destructive sm:col-span-2">{err}</p>}
           </form>
           <div className="reveal space-y-5 lg:col-span-2">
