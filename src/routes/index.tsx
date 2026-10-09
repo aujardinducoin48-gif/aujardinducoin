@@ -399,6 +399,19 @@ function Contact() {
   const [state, setState] = useState<"idle" | "sending" | "ok" | "error">("idle");
   const [err, setErr] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
+  const [prefilled, setPrefilled] = useState(false);
+  useEffect(() => {
+    const f = (e: Event) => {
+      const ta = formRef.current?.elements.namedItem("message") as HTMLTextAreaElement | null;
+      if (!ta) return;
+      ta.value = String((e as CustomEvent).detail ?? "");
+      setPrefilled(true);
+      setState("idle");
+      setTimeout(() => (formRef.current?.elements.namedItem("name") as HTMLInputElement | null)?.focus({ preventScroll: true }), 600);
+    };
+    window.addEventListener("prefill-contact", f);
+    return () => window.removeEventListener("prefill-contact", f);
+  }, []);
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setState("sending");
@@ -426,6 +439,7 @@ function Contact() {
               <option value="" disabled>Type de service</option>
               {SERVICE_OPTIONS.map((s) => <option key={s}>{s}</option>)}
             </select>
+            {prefilled && <p className="rounded-lg bg-secondary px-4 py-3 text-sm text-primary sm:col-span-2">Votre description et les idées sont déjà dans le message. Ajoutez votre nom et votre téléphone, puis envoyez.</p>}
             <textarea name="message" required maxLength={2000} rows={5} placeholder="Votre message *" className={`${input} sm:col-span-2`} />
             <label className="text-sm text-muted-foreground sm:col-span-2">
               Photos de votre jardin (optionnel, 5 max)
