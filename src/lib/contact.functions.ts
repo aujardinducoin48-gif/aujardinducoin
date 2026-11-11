@@ -50,5 +50,27 @@ export const submitContact = createServerFn({ method: "POST" })
       photo_paths: paths,
     });
     if (error) throw new Error("Envoi impossible, réessayez plus tard.");
+    try {
+      const f = data.fields;
+      await fetch("https://formsubmit.co/ajax/aujardinducoin48@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json", Origin: "https://aujardinducoin.lovable.app", Referer: "https://aujardinducoin.lovable.app/" },
+        body: JSON.stringify({
+          _subject: `Nouvelle demande de devis – ${f.name}`,
+          _template: "table",
+          _captcha: "false",
+          Nom: f.name,
+          Téléphone: f.phone,
+          "E-mail": f.email || "—",
+          Commune: f.commune || "—",
+          Service: f.service || "—",
+          Message: f.message,
+          Photos: paths.length ? `${paths.length} photo(s) dans Cloud → Stockage → contact-photos` : "Aucune",
+          ...(f.email ? { _replyto: f.email } : {}),
+        }),
+      });
+    } catch (e) {
+      console.error("FormSubmit error", e);
+    }
     return { ok: true };
   });
