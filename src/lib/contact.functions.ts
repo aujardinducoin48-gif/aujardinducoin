@@ -10,6 +10,7 @@ const schema = z.object({
   message: z.string().trim().min(1).max(2000),
 });
 
+const SITE_URL = "https://aujardinducoin.be";
 const MAX_FILES = 5;
 const MAX_SIZE = 10 * 1024 * 1024;
 
@@ -54,7 +55,7 @@ export const submitContact = createServerFn({ method: "POST" })
       const f = data.fields;
       await fetch("https://formsubmit.co/ajax/aujardinducoin48@gmail.com", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json", Origin: "https://aujardinducoin.lovable.app", Referer: "https://aujardinducoin.lovable.app/" },
+        headers: { "Content-Type": "application/json", Accept: "application/json", Origin: SITE_URL, Referer: `${SITE_URL}/` },
         body: JSON.stringify({
           _subject: `Nouvelle demande de devis – ${f.name}`,
           _template: "table",

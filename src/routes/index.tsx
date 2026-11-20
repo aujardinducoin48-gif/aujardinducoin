@@ -47,8 +47,11 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://aujardinducoin.be/" },
+      { property: "og:site_name", content: "Au Jardin du Coin" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://aujardinducoin.be/" }],
   }),
   component: Index,
 });
