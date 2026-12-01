@@ -4,7 +4,7 @@ import {
   Leaf, Scissors, Sprout, Shovel, TreePine, Sparkles, Bot,
   Phone, Mail, MapPin, Menu, X, CheckCircle2, Wrench, Zap, Star, MessageCircle, Euro,
 } from "lucide-react";
-import hero from "@/assets/hero.jpg";
+import hero from "@/assets/photos/photo-23.jpg";
 import e1 from "@/assets/photos/photo-22.jpg";
 import e2 from "@/assets/photos/photo-14.jpg";
 import e3 from "@/assets/photos/photo-12.jpg";
@@ -486,6 +486,10 @@ function Contact() {
             <label className="text-sm text-muted-foreground sm:col-span-2">
               Photos de votre jardin (optionnel, 5 max)
               <input name="photos" type="file" accept="image/*" multiple className="mt-2 block w-full text-sm file:mr-4 file:rounded-full file:border-0 file:bg-secondary file:px-4 file:py-2 file:text-primary" />
+            </label>
+            <label className="flex items-start gap-3 text-sm text-muted-foreground sm:col-span-2">
+              <input type="checkbox" name="consent" required className="mt-1 h-4 w-4 shrink-0" />
+              <span>J'accepte que mes données soient utilisées pour répondre à ma demande de devis. Je peux les faire supprimer à tout moment.</span>
             </label>
             <button disabled={state === "sending"} className="rounded-full bg-accent px-7 py-3.5 font-medium text-accent-foreground transition hover:brightness-110 disabled:opacity-60 sm:col-span-2">
               {state === "sending" ? "Envoi…" : "Envoyer ma demande"}
