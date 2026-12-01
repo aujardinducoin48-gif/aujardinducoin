@@ -5,27 +5,27 @@ import {
   Phone, Mail, MapPin, Menu, X, CheckCircle2, Wrench, Zap, Star, MessageCircle, Euro,
 } from "lucide-react";
 import hero from "@/assets/hero.jpg";
-import e1 from "@/assets/entretien-5151.jpg.asset.json";
-import e2 from "@/assets/entretien-5153.jpg.asset.json";
-import e3 from "@/assets/entretien-5155.jpg.asset.json";
-import massifAvant from "@/assets/massif-avant.jpg.asset.json";
-import massifApres from "@/assets/massif-apres.jpg.asset.json";
-import coinAvant from "@/assets/coin-avant.jpg.asset.json";
-import coinApres from "@/assets/coin-apres.jpg.asset.json";
-import pelouseAvant from "@/assets/pelouse-avant.jpg.asset.json";
-import pelouseApres from "@/assets/pelouse-apres.jpg.asset.json";
-import arbreAvant from "@/assets/arbre-avant.jpg.asset.json";
-import arbreApres from "@/assets/arbre-apres.jpg.asset.json";
-import haieTaillee from "@/assets/haie-taillee.jpg.asset.json";
-import haieThuyas from "@/assets/haie-thuyas.jpg.asset.json";
-import terrain from "@/assets/terrain.jpg.asset.json";
-import materiel from "@/assets/materiel.jpg.asset.json";
-import sc1 from "@/assets/scarification-5060.jpg.asset.json";
-import sc2 from "@/assets/scarification-5057.jpg.asset.json";
-import sc3 from "@/assets/scarification-5061.jpg.asset.json";
-import haieHetre from "@/assets/haie-hetre.jpg.asset.json";
-import parterreAvant from "@/assets/parterre-avant.jpg.asset.json";
-import parterreApres from "@/assets/parterre-apres-2.jpg.asset.json";
+import e1 from "@/assets/photos/photo-22.jpg";
+import e2 from "@/assets/photos/photo-14.jpg";
+import e3 from "@/assets/photos/photo-12.jpg";
+import massifAvant from "@/assets/photos/photo-10.jpg";
+import massifApres from "@/assets/photos/photo-01.jpg";
+import coinAvant from "@/assets/photos/photo-15.jpg";
+import coinApres from "@/assets/photos/photo-05.jpg";
+import pelouseAvant from "@/assets/photos/photo-06.jpg";
+import pelouseApres from "@/assets/photos/photo-02.jpg";
+import arbreAvant from "@/assets/photos/photo-17.jpg";
+import arbreApres from "@/assets/photos/photo-08.jpg";
+import haieTaillee from "@/assets/photos/photo-16.jpg";
+import haieThuyas from "@/assets/photos/photo-18.jpg";
+import terrain from "@/assets/photos/photo-09.jpg";
+import materiel from "@/assets/photos/photo-23.jpg";
+import sc1 from "@/assets/photos/photo-13.jpg";
+import sc2 from "@/assets/photos/photo-07.jpg";
+import sc3 from "@/assets/photos/photo-21.jpg";
+import haieHetre from "@/assets/photos/photo-20.jpg";
+import parterreAvant from "@/assets/photos/photo-19.jpg";
+import parterreApres from "@/assets/photos/photo-04.jpg";
 import { submitContact } from "@/lib/contact.functions";
 import { GardenIdeas } from "@/components/GardenIdeas";
 
@@ -91,19 +91,19 @@ const SERVICES = [
 ];
 
 const GALLERY = [
-  { src: haieTaillee.url, cat: "Taille", alt: "Haie taillée bien à plat" },
-  { src: haieThuyas.url, cat: "Taille", alt: "Taille d'une grande haie de thuyas" },
-  { src: haieHetre.url, cat: "Taille", alt: "Haie de hêtres taillée le long de la rue" },
-  { src: parterreApres.url, cat: "Plantation", alt: "Parterre rafraîchi avec paillage et graminées" },
-  { src: terrain.url, cat: "Plantation", alt: "Terrain préparé avant semis de pelouse" },
-  { src: e1.url, cat: "Entretien", alt: "Pelouse tondue avec abri de jardin" },
-  { src: massifApres.url, cat: "Plantation", alt: "Massif replanté et paillé le long de la façade" },
-  { src: coinApres.url, cat: "Plantation", alt: "Coin d'entrée aménagé avec graminées et paillage" },
-  { src: e2.url, cat: "Entretien", alt: "Grande pelouse tondue en bandes" },
-  { src: e3.url, cat: "Entretien", alt: "Bande de pelouse tondue le long d'une allée" },
-  { src: sc1.url, cat: "Scarification", alt: "Pelouse scarifiée avec le scarificateur" },
-  { src: sc2.url, cat: "Scarification", alt: "Andains de mousse et de feutre retirés de la pelouse" },
-  { src: sc3.url, cat: "Scarification", alt: "Mousse et herbe morte retirées par la scarification" },
+  { src: haieTaillee, cat: "Taille", alt: "Haie taillée bien à plat" },
+  { src: haieThuyas, cat: "Taille", alt: "Taille d'une grande haie de thuyas" },
+  { src: haieHetre, cat: "Taille", alt: "Haie de hêtres taillée le long de la rue" },
+  { src: parterreApres, cat: "Plantation", alt: "Parterre rafraîchi avec paillage et graminées" },
+  { src: terrain, cat: "Plantation", alt: "Terrain préparé avant semis de pelouse" },
+  { src: e1, cat: "Entretien", alt: "Pelouse tondue avec abri de jardin" },
+  { src: massifApres, cat: "Plantation", alt: "Massif replanté et paillé le long de la façade" },
+  { src: coinApres, cat: "Plantation", alt: "Coin d'entrée aménagé avec graminées et paillage" },
+  { src: e2, cat: "Entretien", alt: "Grande pelouse tondue en bandes" },
+  { src: e3, cat: "Entretien", alt: "Bande de pelouse tondue le long d'une allée" },
+  { src: sc1, cat: "Scarification", alt: "Pelouse scarifiée avec le scarificateur" },
+  { src: sc2, cat: "Scarification", alt: "Andains de mousse et de feutre retirés de la pelouse" },
+  { src: sc3, cat: "Scarification", alt: "Mousse et herbe morte retirées par la scarification" },
 ];
 const CATS = ["Tous", "Taille", "Plantation", "Entretien", "Scarification"];
 
@@ -299,11 +299,11 @@ function Gallery() {
         </div>
         <h3 className="reveal mt-20 mb-8 text-center text-3xl text-primary">Avant / après</h3>
         <div className="grid gap-8 md:grid-cols-2">
-          <BeforeAfter before={pelouseAvant.url} after={pelouseApres.url} label="Remise en état d'une pelouse" />
-          <BeforeAfter before={arbreAvant.url} after={arbreApres.url} label="Abattage d'un arbre" />
-          <BeforeAfter before={parterreAvant.url} after={parterreApres.url} label="Rafraîchissement d'un parterre" />
-          <BeforeAfter before={massifAvant.url} after={massifApres.url} label="Plantation et paillage d'un massif" />
-          <BeforeAfter before={coinAvant.url} after={coinApres.url} label="Aménagement d'un coin d'entrée" />
+          <BeforeAfter before={pelouseAvant} after={pelouseApres} label="Remise en état d'une pelouse" />
+          <BeforeAfter before={arbreAvant} after={arbreApres} label="Abattage d'un arbre" />
+          <BeforeAfter before={parterreAvant} after={parterreApres} label="Rafraîchissement d'un parterre" />
+          <BeforeAfter before={massifAvant} after={massifApres} label="Plantation et paillage d'un massif" />
+          <BeforeAfter before={coinAvant} after={coinApres} label="Aménagement d'un coin d'entrée" />
         </div>
       </div>
       {open !== null && GALLERY[open] && (
@@ -320,7 +320,7 @@ function Story() {
   return (
     <section id="histoire" className="px-5 py-24">
       <div className="mx-auto grid max-w-6xl items-start gap-12 md:grid-cols-2">
-        <img src={materiel.url} alt="La camionnette et la remorque Au Jardin du Coin" loading="lazy" width={1600} height={1200} className="reveal aspect-[4/3] w-full rounded-2xl object-cover shadow-soft md:sticky md:top-24" />
+        <img src={materiel} alt="La camionnette et la remorque Au Jardin du Coin" loading="lazy" width={1600} height={1200} className="reveal aspect-[4/3] w-full rounded-2xl object-cover shadow-soft md:sticky md:top-24" />
         <div className="reveal">
           <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-terracotta">Mon histoire</p>
           <h2 className="text-4xl text-primary md:text-5xl">Transformer votre extérieur avec le soin et la précision que votre jardin mérite</h2>
