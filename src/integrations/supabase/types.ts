@@ -26,6 +26,7 @@ export type Database = {
           photo_paths: string[]
           service: string | null
         }
+        ComputedFields: never
         Insert: {
           commune?: string | null
           created_at?: string
