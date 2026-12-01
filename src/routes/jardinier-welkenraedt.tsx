@@ -77,7 +77,7 @@ export const Route = createFileRoute("/jardinier-welkenraedt")({
 function BeforeAfter({ avant, apres, alt }: { avant: string; apres: string; alt: string }) {
   const [pos, setPos] = useState(50);
   return (
-    <div className="relative aspect-square w-full select-none overflow-hidden rounded-xl">
+    <div className="relative aspect-[4/3] w-full select-none overflow-hidden rounded-xl md:aspect-[16/10]">
       <img src={apres} alt={`${alt} : après`} draggable={false} className="absolute inset-0 h-full w-full object-cover" />
       <img
         src={avant}
