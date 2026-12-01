@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import hero from "@/assets/hero.jpg";
 
 const PHONE = "0493 46 49 00";
 const TEL = "+32493464900";
@@ -66,6 +67,14 @@ function JardinierWelkenraedt() {
         <h1 className="text-4xl leading-tight md:text-5xl">
           Jardinier à Welkenraedt : entretien et aménagement de votre jardin
         </h1>
+
+        <img
+          src={hero}
+          alt="Jardin entretenu à Welkenraedt par Au Jardin du Coin"
+          width={1920}
+          height={1088}
+          className="mt-8 aspect-[16/9] w-full rounded-2xl object-cover shadow-soft"
+        />
 
         <p className="mt-6 text-lg opacity-90">
           Au Jardin du Coin est un jardinier paysagiste indépendant basé à Lambermont. J'interviens à Welkenraedt
