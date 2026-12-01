@@ -26,7 +26,6 @@ import sc3 from "@/assets/photos/photo-21.jpg";
 import haieHetre from "@/assets/photos/photo-20.jpg";
 import parterreAvant from "@/assets/photos/photo-19.jpg";
 import parterreApres from "@/assets/photos/photo-04.jpg";
-import { submitContact } from "@/lib/contact.functions";
 import { GardenIdeas } from "@/components/GardenIdeas";
 
 // Coordonnées à remplacer par les vraies
@@ -453,7 +452,18 @@ function Contact() {
     setState("sending");
     const fd = new FormData(e.currentTarget);
     try {
-      await submitContact({ data: fd });
+      // Envoi direct par FormSubmit (pas de serveur nécessaire, compatible Netlify).
+      fd.append("_subject", `Nouvelle demande de devis – ${String(fd.get("name") ?? "")}`);
+      fd.append("_template", "table");
+      fd.append("_captcha", "false");
+      const res = await fetch("https://formsubmit.co/ajax/aujardinducoin48@gmail.com", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: fd,
+      });
+      if (!res.ok) throw new Error("envoi impossible");
+      const out = (await res.json().catch(() => ({}))) as { success?: boolean | string };
+      if (out.success === false || out.success === "false") throw new Error("envoi refusé");
       setSummary({
         name: String(fd.get("name") ?? ""),
         phone: String(fd.get("phone") ?? ""),
