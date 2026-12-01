@@ -1,0 +1,119 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+
+const PHONE = "0493 46 49 00";
+const TEL = "+32493464900";
+const EMAIL = "aujardinducoin48@gmail.com";
+
+const TITLE = "Jardinier à Welkenraedt | Au Jardin du Coin";
+const DESC =
+  "Votre jardinier à Welkenraedt : tonte, taille de haies, débroussaillage et petit élagage. Devis gratuit. Appelez le 0493 46 49 00.";
+
+const SERVICES = [
+  ["Tonte et entretien régulier", "Une pelouse nette toute la saison, avec des passages réguliers selon vos besoins."],
+  ["Taille de haies et d'arbustes", "Des haies droites et des arbustes bien formés, déchets évacués."],
+  ["Scarification de pelouse", "Retrait de la mousse et du feutre pour une pelouse plus dense."],
+  ["Débroussaillage et broyage", "Remise en état des terrains envahis, broyage des branches sur place."],
+  ["Abattage et élagage", "Petits abattages et élagages réalisés en toute sécurité."],
+  ["Plantation", "Haies, arbres et massifs choisis pour votre sol et votre exposition."],
+  ["Désherbage et terrasses", "Désherbage des allées et nettoyage haute pression des terrasses."],
+  ["Robots tondeuses", "Installation, câblage et réglage de votre robot tondeuse."],
+] as const;
+
+const FAQ = [
+  ["Combien coûte un jardinier à Welkenraedt ?", "Le devis est gratuit et sans engagement. Je me déplace, j'évalue votre jardin et je vous remets un prix clair."],
+  ["Intervenez-vous en dehors de Welkenraedt ?", "Oui, dans un rayon d'environ 20 km autour de Lambermont."],
+  ["Quand faut-il tailler ses haies ?", "En général en fin d'hiver et en été, en dehors de la période de nidification des oiseaux."],
+  ["Évacuez-vous les déchets verts ?", "Oui. Tout est enlevé après l'intervention."],
+] as const;
+
+const SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map(([q, a]) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+};
+
+export const Route = createFileRoute("/jardinier-welkenraedt")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESC },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESC },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://aujardinducoin.be/jardinier-welkenraedt" },
+    ],
+    links: [{ rel: "canonical", href: "https://aujardinducoin.be/jardinier-welkenraedt" }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(SCHEMA) }],
+  }),
+  component: JardinierWelkenraedt,
+});
+
+function JardinierWelkenraedt() {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <header className="border-b px-5 py-4">
+        <div className="mx-auto flex max-w-5xl items-center justify-between">
+          <Link to="/" className="font-semibold">Au Jardin du Coin</Link>
+          <a href={`tel:${TEL}`} className="text-sm font-medium">{PHONE}</a>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-3xl px-5 py-12">
+        <h1 className="text-4xl leading-tight md:text-5xl">
+          Jardinier à Welkenraedt : entretien et aménagement de votre jardin
+        </h1>
+
+        <p className="mt-6 text-lg opacity-90">
+          Au Jardin du Coin est un jardinier paysagiste indépendant basé à Lambermont. J'interviens à Welkenraedt
+          et dans les villages alentour, dans un rayon d'environ 20 km. Pelouse, haies, massifs ou terrasse : je
+          m'occupe de votre extérieur comme s'il était le mien.
+        </p>
+
+        <h2 className="mt-12 text-2xl">Les services proposés à Welkenraedt</h2>
+        <ul className="mt-6 space-y-4">
+          {SERVICES.map(([t, d]) => (
+            <li key={t}>
+              <h3 className="font-semibold">{t}</h3>
+              <p className="opacity-90">{d}</p>
+            </li>
+          ))}
+        </ul>
+
+        <h2 className="mt-12 text-2xl">Pourquoi faire appel à un jardinier local ?</h2>
+        <p className="mt-4 opacity-90">
+          Un artisan de la région connaît les sols, le climat et les contraintes du terrain. Vous gagnez en
+          réactivité : une réponse rapide, des interventions planifiées sans attente. Le matériel est professionnel
+          et entretenu, le chantier est rangé et les déchets verts sont évacués après mon passage.
+        </p>
+
+        <h2 className="mt-12 text-2xl">Zone d'intervention</h2>
+        <p className="mt-4 opacity-90">
+          Welkenraedt, Lambermont, Verviers, Henri-Chapelle, Baelen, Limbourg, Dison, Herve, Aubel et Eupen.
+        </p>
+
+        <h2 className="mt-12 text-2xl">Questions fréquentes</h2>
+        <div className="mt-6 space-y-6">
+          {FAQ.map(([q, a]) => (
+            <div key={q}>
+              <h3 className="font-semibold">{q}</h3>
+              <p className="mt-1 opacity-90">{a}</p>
+            </div>
+          ))}
+        </div>
+
+        <section className="mt-16 rounded-lg bg-forest p-8 text-primary-foreground">
+          <h2 className="text-2xl">Demander un devis</h2>
+          <p className="mt-3 opacity-90">Appelez-moi, je vous réponds rapidement.</p>
+          <p className="mt-4 text-lg font-semibold">
+            <a href={`tel:${TEL}`}>{PHONE}</a> · <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </p>
+          <Link to="/" className="mt-6 inline-block underline">Voir toutes mes prestations et réalisations</Link>
+        </section>
+      </main>
+    </div>
+  );
+}
