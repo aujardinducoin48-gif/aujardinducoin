@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import hero from "@/assets/hero.jpg";
 
 const PHOTOS = Object.entries(
@@ -73,6 +74,34 @@ export const Route = createFileRoute("/jardinier-welkenraedt")({
   component: JardinierWelkenraedt,
 });
 
+function BeforeAfter({ avant, apres, alt }: { avant: string; apres: string; alt: string }) {
+  const [pos, setPos] = useState(50);
+  return (
+    <div className="relative aspect-square w-full select-none overflow-hidden rounded-xl">
+      <img src={apres} alt={`${alt} : après`} draggable={false} className="absolute inset-0 h-full w-full object-cover" />
+      <img
+        src={avant}
+        alt={`${alt} : avant`}
+        draggable={false}
+        className="absolute inset-0 h-full w-full object-cover"
+        style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
+      />
+      <div className="pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow" style={{ left: `${pos}%` }} />
+      <span className="pointer-events-none absolute left-2 top-2 rounded bg-black/60 px-2 py-1 text-xs font-semibold text-white">Avant</span>
+      <span className="pointer-events-none absolute right-2 top-2 rounded bg-black/60 px-2 py-1 text-xs font-semibold text-white">Après</span>
+      <input
+        type="range"
+        min={0}
+        max={100}
+        value={pos}
+        onChange={(e) => setPos(Number(e.target.value))}
+        aria-label={`Faire glisser pour comparer avant et après : ${alt}`}
+        className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+      />
+    </div>
+  );
+}
+
 function JardinierWelkenraedt() {
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -107,16 +136,7 @@ function JardinierWelkenraedt() {
           {AVANT_APRES.map((p) => (
             <figure key={p.titre}>
               <figcaption className="mb-3 font-semibold">{p.titre}</figcaption>
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <img src={PHOTO_BY_NAME[p.avant]} alt={`${p.titre} : avant`} loading="lazy" className="aspect-square w-full rounded-xl object-cover" />
-                  <p className="mt-2 text-center text-sm font-medium opacity-80">Avant</p>
-                </div>
-                <div>
-                  <img src={PHOTO_BY_NAME[p.apres]} alt={`${p.titre} : après`} loading="lazy" className="aspect-square w-full rounded-xl object-cover" />
-                  <p className="mt-2 text-center text-sm font-medium opacity-80">Après</p>
-                </div>
-              </div>
+              <BeforeAfter avant={PHOTO_BY_NAME[p.avant]} apres={PHOTO_BY_NAME[p.apres]} alt={p.titre} />
             </figure>
           ))}
         </div>
