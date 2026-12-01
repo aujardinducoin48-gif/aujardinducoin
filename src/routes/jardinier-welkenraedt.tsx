@@ -1,6 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import hero from "@/assets/hero.jpg";
 
+const PHOTOS = Object.entries(
+  import.meta.glob("@/assets/photos/*.jpg", { eager: true, import: "default" }) as Record<string, string>,
+)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([, src]) => src);
+
 const PHONE = "0493 46 49 00";
 const TEL = "+32493464900";
 const EMAIL = "aujardinducoin48@gmail.com";
@@ -81,6 +87,19 @@ function JardinierWelkenraedt() {
           et dans les villages alentour, dans un rayon d'environ 20 km. Pelouse, haies, massifs ou terrasse : je
           m'occupe de votre extérieur comme s'il était le mien.
         </p>
+
+        <h2 className="mt-12 text-2xl">Quelques réalisations</h2>
+        <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3">
+          {PHOTOS.map((src, i) => (
+            <img
+              key={src}
+              src={src}
+              alt={`Réalisation de jardinage à Welkenraedt, photo ${i + 1}`}
+              loading="lazy"
+              className="aspect-square w-full rounded-xl object-cover"
+            />
+          ))}
+        </div>
 
         <h2 className="mt-12 text-2xl">Les services proposés à Welkenraedt</h2>
         <ul className="mt-6 space-y-4">
