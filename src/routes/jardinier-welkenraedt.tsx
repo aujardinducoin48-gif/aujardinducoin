@@ -4,8 +4,22 @@ import hero from "@/assets/hero.jpg";
 const PHOTOS = Object.entries(
   import.meta.glob("@/assets/photos/*.jpg", { eager: true, import: "default" }) as Record<string, string>,
 )
+  .filter(([path]) => !/photo-(11|21)\.jpg$/.test(path))
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([, src]) => src);
+
+const AVANT_APRES = [
+  { titre: "Parterre devant la maison", avant: "photo-19", apres: "photo-04" },
+  { titre: "Pelouse du jardin", avant: "photo-06", apres: "photo-22" },
+  { titre: "Massif au pied du mur", avant: "photo-10", apres: "photo-01" },
+  { titre: "Arbre et cour", avant: "photo-17", apres: "photo-08" },
+] as const;
+
+const PHOTO_BY_NAME = Object.fromEntries(
+  Object.entries(
+    import.meta.glob("@/assets/photos/*.jpg", { eager: true, import: "default" }) as Record<string, string>,
+  ).map(([path, src]) => [path.split("/").pop()!.replace(".jpg", ""), src]),
+) as Record<string, string>;
 
 const PHONE = "0493 46 49 00";
 const TEL = "+32493464900";
@@ -87,6 +101,25 @@ function JardinierWelkenraedt() {
           et dans les villages alentour, dans un rayon d'environ 20 km. Pelouse, haies, massifs ou terrasse : je
           m'occupe de votre extérieur comme s'il était le mien.
         </p>
+
+        <h2 className="mt-12 text-2xl">Avant / après</h2>
+        <div className="mt-6 space-y-10">
+          {AVANT_APRES.map((p) => (
+            <figure key={p.titre}>
+              <figcaption className="mb-3 font-semibold">{p.titre}</figcaption>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <img src={PHOTO_BY_NAME[p.avant]} alt={`${p.titre} : avant`} loading="lazy" className="aspect-square w-full rounded-xl object-cover" />
+                  <p className="mt-2 text-center text-sm font-medium opacity-80">Avant</p>
+                </div>
+                <div>
+                  <img src={PHOTO_BY_NAME[p.apres]} alt={`${p.titre} : après`} loading="lazy" className="aspect-square w-full rounded-xl object-cover" />
+                  <p className="mt-2 text-center text-sm font-medium opacity-80">Après</p>
+                </div>
+              </div>
+            </figure>
+          ))}
+        </div>
 
         <h2 className="mt-12 text-2xl">Quelques réalisations</h2>
         <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3">
