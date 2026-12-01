@@ -420,6 +420,11 @@ function Reviews() {
             </figure>
           ))}
         </div>
+        <div className="mt-10 text-center">
+          <a href="https://g.page/r/CfifvTqcb6p8EBM/review" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-accent-foreground hover:brightness-110">
+            <Star className="h-4 w-4 fill-current" /> Laisser un avis sur Google
+          </a>
+        </div>
       </div>
     </section>
   );
@@ -542,6 +547,7 @@ function Footer() {
         <div className="flex flex-wrap gap-6 text-sm opacity-80">
           <a href="#" className="hover:opacity-100">Facebook</a>
           <a href="#" className="hover:opacity-100">Instagram</a>
+          <a href="https://g.page/r/CfifvTqcb6p8EBM/review" target="_blank" rel="noopener noreferrer" className="hover:opacity-100">Laisser un avis Google</a>
           <a href="#" className="hover:opacity-100">Mentions légales</a>
           <span>© {new Date().getFullYear()}</span>
         </div>
