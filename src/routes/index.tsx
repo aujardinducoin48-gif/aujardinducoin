@@ -34,9 +34,22 @@ const PHONE = "0493 46 49 00";
 const EMAIL = "aujardinducoin48@gmail.com";
 const WHATSAPP = "32493464900";
 
-const TITLE = "Au Jardin du Coin – Jardinier à Lambermont, Verviers & Welkenraedt";
+const TITLE = "Jardinier à Welkenraedt | Tonte, taille et entretien de jardin";
 const DESC =
-  "Jardinier paysagiste indépendant à Lambermont : tonte, scarification, taille de haies, plantation, abattage et entretien de jardin à Verviers, Welkenraedt et alentours. Devis gratuit.";
+  "Jardinier à Welkenraedt et Verviers : tonte, taille de haies, débroussaillage, petit élagage. Devis gratuit, réponse rapide. Appelez le 0493 46 49 00.";
+
+const LOCAL_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "Au Jardin du Coin",
+  description: DESC,
+  url: "https://aujardinducoin.be/",
+  telephone: "+32493464900",
+  email: "aujardinducoin48@gmail.com",
+  address: { "@type": "PostalAddress", addressLocality: "Lambermont", addressRegion: "Liège", addressCountry: "BE" },
+  areaServed: ["Welkenraedt", "Lambermont", "Verviers", "Henri-Chapelle", "Baelen", "Limbourg", "Dison", "Herve", "Aubel", "Eupen"],
+  vatID: "BE1024789855",
+};
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -52,6 +65,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "https://aujardinducoin.be/" }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(LOCAL_SCHEMA) }],
   }),
   component: Index,
 });
@@ -196,7 +210,7 @@ function Hero() {
       <div className="relative mx-auto w-full max-w-6xl px-5 pb-20 pt-32 text-primary-foreground">
         <p className="mb-4 text-sm uppercase tracking-[0.25em] text-sage">Jardinier paysagiste · Lambermont</p>
         <h1 className="max-w-3xl text-5xl leading-[1.05] md:text-7xl">
-          Votre jardin, entre de bonnes mains
+          Jardinier à Welkenraedt : votre jardin entre de bonnes mains
         </h1>
         <p className="mt-6 max-w-xl text-lg opacity-90">
           Entretien, plantation et aménagement à Lambermont, Welkenraedt, Verviers et alentours.
