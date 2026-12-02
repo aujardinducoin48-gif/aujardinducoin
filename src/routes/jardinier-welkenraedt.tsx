@@ -195,6 +195,12 @@ function JardinierWelkenraedt() {
           <Link to="/" className="mt-6 inline-block underline">Voir toutes mes prestations et réalisations</Link>
         </section>
       </main>
+      <footer className="border-t px-5 py-8 text-sm">
+        <div className="mx-auto flex max-w-3xl flex-wrap gap-6">
+          <Link to="/mentions-legales" className="underline">Mentions légales</Link>
+          <Link to="/confidentialite" className="underline">Confidentialité et cookies</Link>
+        </div>
+      </footer>
     </div>
   );
 }
