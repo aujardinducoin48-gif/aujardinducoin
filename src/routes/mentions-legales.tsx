@@ -16,7 +16,7 @@ function MentionsLegales() {
   return (
     <LegalLayout title="Mentions légales">
       <p>
-        <strong>Éditeur du site :</strong> Au Jardin du Coin, [nom du titulaire], [adresse de rue], Lambermont, Belgique.
+        <strong>Éditeur du site :</strong> Au Jardin du Coin, Martin Vaessen, Hautrou 1, 4800 Lambermont, Belgique.
       </p>
       <p>
         <strong>Numéro d'entreprise (BCE) et TVA :</strong> BE 1024.789.855.
