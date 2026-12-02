@@ -26,7 +26,6 @@ import sc3 from "@/assets/photos/photo-21.jpg";
 import haieHetre from "@/assets/photos/photo-20.jpg";
 import parterreAvant from "@/assets/photos/photo-19.jpg";
 import parterreApres from "@/assets/photos/photo-04.jpg";
-import { GardenIdeas } from "@/components/GardenIdeas";
 
 // Coordonnées à remplacer par les vraies
 const PHONE = "0493 46 49 00";
@@ -135,7 +134,6 @@ function Index() {
       <Why />
       <Zone />
       <Reviews />
-      <GardenIdeas />
       <Contact />
       <Footer />
       <a
@@ -252,9 +250,9 @@ function BeforeAfter({ before, after, label }: { before: string; after: string; 
   const [pos, setPos] = useState(50);
   return (
     <figure className="reveal"><div className="relative aspect-[3/4] select-none overflow-hidden rounded-2xl shadow-soft sm:aspect-[4/3] ">
-      <img src={after} alt="Après" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+      <img src={after} alt={`${label} : après`} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-        <img src={before} alt="Avant" loading="lazy" className="h-full w-full object-cover" />
+        <img src={before} alt={`${label} : avant`} loading="lazy" className="h-full w-full object-cover" />
       </div>
       <div className="absolute inset-y-0 w-0.5 bg-primary-foreground" style={{ left: `${pos}%` }} />
       <span className="absolute left-4 top-4 rounded-full bg-foreground/70 px-3 py-1 text-xs text-background">Avant</span>
@@ -533,16 +531,36 @@ function Contact() {
               <Mail className="h-6 w-6" /><span className="break-all">{EMAIL}</span>
             </a>
             <div className="flex items-center gap-4 px-5 text-muted-foreground"><MapPin className="h-5 w-5" /> Lambermont, Verviers</div>
-            <iframe
-              title="Carte Lambermont"
-              src="https://www.google.com/maps?q=Lambermont,+Verviers,+Belgique&z=12&output=embed"
-              loading="lazy"
-              className="h-64 w-full rounded-2xl border-0"
-            />
+            <MapOnDemand />
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function MapOnDemand() {
+  const [show, setShow] = useState(false);
+  if (!show) {
+    return (
+      <button
+        type="button"
+        onClick={() => setShow(true)}
+        className="flex h-64 w-full flex-col items-center justify-center gap-2 rounded-2xl border bg-card text-center text-primary transition hover:bg-muted"
+      >
+        <MapPin className="h-6 w-6" />
+        <span className="font-medium">Afficher la carte</span>
+        <span className="max-w-xs text-xs text-muted-foreground">Google ne sera chargé qu'après votre clic.</span>
+      </button>
+    );
+  }
+  return (
+    <iframe
+      title="Carte Lambermont"
+      src="https://www.google.com/maps?q=Lambermont,+Verviers,+Belgique&z=12&output=embed"
+      loading="lazy"
+      className="h-64 w-full rounded-2xl border-0"
+    />
   );
 }
 
@@ -555,10 +573,9 @@ function Footer() {
           <p className="mt-1 text-sm opacity-70">Jardinier paysagiste · Lambermont · BCE/TVA BE 1024.789.855</p>
         </div>
         <div className="flex flex-wrap gap-6 text-sm opacity-80">
-          <a href="#" className="hover:opacity-100">Facebook</a>
-          <a href="#" className="hover:opacity-100">Instagram</a>
           <a href="https://g.page/r/CfifvTqcb6p8EBM/review" target="_blank" rel="noopener noreferrer" className="hover:opacity-100">Laisser un avis Google</a>
-          <a href="#" className="hover:opacity-100">Mentions légales</a>
+          <a href="/mentions-legales" className="hover:opacity-100">Mentions légales</a>
+          <a href="/confidentialite" className="hover:opacity-100">Confidentialité et cookies</a>
           <span>© {new Date().getFullYear()}</span>
         </div>
       </div>
