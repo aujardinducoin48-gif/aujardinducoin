@@ -400,24 +400,11 @@ function Zone() {
 }
 
 function Reviews() {
-  const r = [
-    { n: "E. Vaessen", c: "", t: "Top service, très disponible, très sympa." },
-    { n: "S. Thomsin", c: "", t: "Sérieux et soigné. Bon prix. Un jeune entrepreneur motivé." },
-  ];
   return (
     <section id="avis" className="bg-muted px-5 py-24">
-      <div className="mx-auto max-w-6xl">
-        <SectionTitle kicker="Avis clients" title="Ils m'ont fait confiance" />
-        <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
-          {r.map((x) => (
-            <figure key={x.n} className="reveal rounded-2xl bg-card p-7 shadow-soft">
-              <div className="mb-4 flex gap-1 text-terracotta">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}</div>
-              <blockquote className="text-foreground">« {x.t} »</blockquote>
-              <figcaption className="mt-5 text-sm text-muted-foreground"><span className="font-medium text-primary">{x.n}</span>{x.c && ` · ${x.c}`}</figcaption>
-            </figure>
-          ))}
-        </div>
-        <div className="mt-10 text-center">
+      <div className="mx-auto max-w-6xl text-center">
+        <SectionTitle kicker="Avis clients" title="Ce que disent mes clients" sub="Retrouvez tous les avis publiés sur ma fiche Google." />
+        <div className="mt-10 flex flex-col items-center gap-4">
           <a href="https://g.page/r/CfifvTqcb6p8EBM/review" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-accent-foreground hover:brightness-110">
             <Star className="h-4 w-4 fill-current" /> Laisser un avis sur Google
           </a>
