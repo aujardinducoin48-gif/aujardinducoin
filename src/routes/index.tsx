@@ -573,6 +573,7 @@ function Footer() {
         </div>
         <div className="flex flex-wrap gap-6 text-sm opacity-80">
           <a href="https://g.page/r/CfifvTqcb6p8EBM/review" target="_blank" rel="noopener noreferrer" className="hover:opacity-100">Laisser un avis Google</a>
+          <a href="/jardinier-welkenraedt" className="hover:opacity-100">Jardinier à Welkenraedt</a>
           <a href="/mentions-legales" className="hover:opacity-100">Mentions légales</a>
           <a href="/confidentialite" className="hover:opacity-100">Confidentialité et cookies</a>
           <span>© {new Date().getFullYear()}</span>
